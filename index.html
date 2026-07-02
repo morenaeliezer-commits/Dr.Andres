@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Andrés | Cirujano Dentista & Estética Dental Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #05140e; /* Verde ultra oscuro de lujo */
+            --emerald: #059669; /* Verde esmeralda base */
+            --emerald-light: #00ff87; /* Verde brillante para acentos y barras */
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-light);
+            background-color: var(--bg-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* BARRA DE NAVEGACIÓN DE LUJO */
+        header {
+            background: rgba(5, 20, 14, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .brand span { color: var(--emerald-light); }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--emerald-light); }
+
+        /* HERO - PERFIL PRINCIPAL CON FOTO */
+        .hero {
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .hero-text .subtitle {
+            color: var(--emerald-light);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-img-box {
+            text-align: center;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 360px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* SECCIONES GENERALES */
+        section { padding: 80px 0; border-bottom: 1px solid var(--card-border); }
+        .sec-title { font-size: 2rem; text-align: center; margin-bottom: 50px; color: #fff; }
+        .sec-title span { display: block; font-size: 0.8rem; color: var(--emerald-light); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 8px; font-family: 'Montserrat'; }
+
+        /* DOS COLUMNAS - METAS Y DESCRIPCIÓN */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+        .info-card { background: var(--card-bg); border: 1px solid var(--card-border); padding: 35px; border-radius: 12px; }
+        .info-card h3 { color: #fff; margin-bottom: 15px; font-size: 1.2rem; }
+
+        /* IDIOMAS CON BARRAS DE NIVEL LÍNEA */
+        .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .lang-box { margin-bottom: 20px; }
+        .lang-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--emerald-light)); border-radius: 10px; }
+
+        /* LUGARES TRABAJADOS */
+        .job-card { background: var(--card-bg); border: 1px solid var(--card-border); padding: 30px; border-radius: 12px; margin-bottom: 20px; }
+        .job-card h3 { color: #fff; font-size: 1.2rem; }
+        .job-meta { color: var(--emerald-light); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; }
+
+        /* TABLA DE PRECIOS */
+        .table-container { overflow-x: auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: rgba(0, 255, 135, 0.05); color: var(--emerald-light); padding: 15px; font-size: 0.85rem; text-transform: uppercase; border-bottom: 2px solid var(--card-border); }
+        td { padding: 15px; border-bottom: 1px solid var(--card-border); color: var(--text-light); font-size: 0.95rem; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+        .price { font-weight: 700; color: #fff; text-align: right; }
+
+        /* RESEÑAS */
+        .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .review-card { background: var(--card-bg); border: 1px solid var(--card-border); padding: 30px; border-radius: 12px; }
+        .stars { color: #ffd700; margin-bottom: 10px; font-size: 0.9rem; }
+        .review-card p { font-style: italic; color: var(--text-muted); margin-bottom: 15px; }
+        .review-author { font-weight: 600; color: #fff; font-size: 0.9rem; }
+
+        /* CONTACTO */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; text-align: center; }
+        .contact-item i { font-size: 2rem; color: var(--emerald-light); margin-bottom: 15px; }
+
+        footer { text-align: center; padding: 40px 0; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--card-border); }
+
+        @media(max-width: 768px) {
+            .hero-grid, .info-grid, .lang-grid, .reviews-grid { grid-template-columns: 1fr; }
+            .hero-img-box { order: -1; }
+            .hero-text h1 { font-size: 2.5rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="brand">DR. ANDRÉS<span>.</span></a>
+            <nav>
+                <a href="#perfil">Perfil</a>
+                <a href="#idiomas">Idiomas</a>
+                <a href="#trayectoria">Lugares</a>
+                <a href="#servicios">Trabajos & Precios</a>
+                <a href="#reseñas">Reseñas</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="perfil" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="subtitle">Especialista en Estética y Salud Oral</span>
+                <h1>Dr. Andrés</h1>
+                <p>Odontólogo de vanguardia dedicado a fusionar el arte del diseño de sonrisas con la precisión clínica más rigurosa. Creando experiencias de salud exclusivas, cómodas y de máxima calidad internacional.</p>
+                <a href="#contacto" style="background: var(--emerald-light); color: var(--bg-dark); padding: 12px 30px; text-decoration: none; border-radius: 4px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem; display: inline-block;">Consultar Disponibilidad</a>
+            </div>
+            <div class="hero-img-box">
+                <img src="image.png" alt="Dr. Andrés" class="hero-img" onerror="this.src='https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80'">
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container info-grid">
+            <div class="info-card">
+                <h3><i class="fa-solid fa-user-doctor" style="color:var(--emerald-light); margin-right:10px;"></i> Descripción Completa</h3>
+                <p style="color: var(--text-muted);">Especialista altamente capacitado en rehabilitación oral integral y cosmética dental premium con más de 8 años en el sector clínico. Reconocido por aplicar tratamientos mínimamente invasivos con tecnología digital de punta, asegurando un diagnóstico milimétrico y resultados con un acabado natural excepcional.</p>
+            </div>
+            <div class="info-card">
+                <h3><i class="fa-solid fa-bullseye" style="color:var(--emerald-light); margin-right:10px;"></i> Metas Profesionales</h3>
+                <p style="color: var(--text-muted);">Consolidar el consultorio odontológico como el centro de referencia líder en carillas de porcelana y diseño guiado por computadora. Mi meta inmediata es continuar la expansión académica mediante capacitaciones de implantología avanzada en Europa en el próximo año.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="idiomas">
+        <div class="container">
+            <h2 class="sec-title"><span>Nivel Técnico</span>Idiomas & Dominio</h2>
+            <div class="lang-grid">
+                <div>
+                    <div class="lang-box">
+                        <div class="lang-info"><span class="lang-name">Español (Lengua Materna)</span><span class="lang-percentage" style="color:var(--emerald-light);">100%</span></div>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+                    </div>
+                    <div class="lang-box">
+                        <div class="lang-info"><span class="lang-name">Inglés Odontológico e Internacional</span><span class="lang-percentage" style="color:var(--emerald-light);">90%</span></div>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="lang-box">
+                        <div class="lang-info"><span class="lang-name">Portugués Técnico</span><span class="lang-percentage" style="color:var(--emerald-light);">75%</span></div>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trayectoria">
+        <div class="container">
+            <h2 class="sec-title"><span>Historial Clínico</span>Lugares donde ha trabajado antes</h2>
+            
+            <div class="job-card">
+                <h3>Director de Estética Dental & Rehabilitación</h3>
+                <div class="job-meta">Clínica Odontológica Integra | 2022 - Presente</div>
+                <p style="color: var(--text-muted);">Coordinador principal de los tratamientos estéticos de alta complejidad, especializado en carillas cerámicas sin desgaste, blanqueamientos de alta potencia y simulación digital en pacientes del sector privado.</p>
+            </div>
+
+            <div class="job-card">
+                <h3>Odontólogo General y Cirujano</h3>
+                <div class="job-meta">Centro Médico San Rafael | 2018 - 2022</div>
+                <p style="color: var(--text-muted);">Atención clínica primaria, diagnóstico generalizado, endodoncia rotatoria automatizada, extracciones complejas y restauraciones estéticas con resinas nano-híbridas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="container">
+            <h2 class="sec-title"><span>Portafolio Oficial</span>Tratamientos & Lista de Precios</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Especialidad / Trabajo</th>
+                            <th>Descripción Integral del Servicio</th>
+                            <th style="text-align: right;">Precio base (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Diseño de Sonrisa Digital (DSD)</b></td>
+                            <td>Planificación virtual en 3D mediante fotografías avanzadas y simulación mock-up en boca.</td>
+                            <td class="price">$350</td>
+                        </tr>
+                        <tr>
+                            <td><b>Carillas de Porcelana Ultra-Finas</b></td>
+                            <td>Por unidad. Láminas de alta resistencia estética sin necesidad de limar tus dientes.</td>
+                            <td class="price">$650</td>
+                        </tr>
+                        <tr>
+                            <td><b>Carillas de Resina de Alta Gama</b></td>
+                            <td>Por unidad. Esculpido artesanal directo en clínica usando estratificación en una sesión.</td>
+                            <td class="price">$220</td>
+                        </tr>
+                        <tr>
+                            <td><b>Blanqueamiento Láser de Consultorio</b></td>
+                            <td>Sesión de aclaramiento intensivo con protección gingival avanzada + Kit complementario para casa.</td>
+                            <td class="price">$300</td>
+                        </tr>
+                        <tr>
+                            <td><b>Implante Dental de Titanio</b></td>
+                            <td>Fase quirúrgica de colocación de implante biocompatible de marca internacional certificada.</td>
+                            <td class="price">$850</td>
+                        </tr>
+                        <tr>
+                            <td><b>Corona de Zirconio CAD/CAM</b></td>
+                            <td>Corona computarizada libre de metal sobre implante o diente natural, máxima translucidez.</td>
+                            <td class="price">$500</td>
+                        </tr>
+                        <tr>
+                            <td><b>Endodoncia Mecanizada Avanzada</b></td>
+                            <td>Tratamiento y desinfección de conductos en una sola cita utilizando motores rotatorios modernos.</td>
+                            <td class="price">$250</td>
+                        </tr>
+                        <tr>
+                            <td><b>Limpieza Ultrasonido Ultradeep</b></td>
+                            <td>Remoción completa de sarro, desmanchado airflow profi-jet y sellado con barniz de flúor.</td>
+                            <td class="price">$80</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="reseñas">
+        <div class="container">
+            <h2 class="sec-title"><span>Testimonios Reales</span>Reseñas de Pacientes</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"El Dr. Andrés diseñó mis carillas y el cambio en mi autoestima fue inmediato. Su enfoque tecnológico y el trato personalizado te dan una tranquilidad increíble."</p>
+                    <div class="review-author">— Carlos Mendoza (Empresario)</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Excelente profesional, muy perfeccionista con los detalles de oclusión y brillo. Sin duda alguna, las mejores manos de la ciudad para la estética dental."</p>
+                    <div class="review-author">— Dra. Mariana Silva (Ortodoncista)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="container">
+            <h2 class="sec-title"><span>Contacto Privado</span>Agenda una Cita</h2>
+            <div class="contact-grid">
+                <div class="info-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <p style="color:#fff; font-weight:600;">Correo Electrónico</p>
+                    <p style="font-size:0.9rem;">contacto@drandresdentista.com</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <p style="color:#fff; font-weight:600;">Teléfono Clínico</p>
+                    <p style="font-size:0.9rem;">+1 234 567 890</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p style="color:#fff; font-weight:600;">Ubicación Sede</p>
+                    <p style="font-size:0.9rem;">Consultorio 402, Edificio Salud, CDMX</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Dr. Andrés. Excelencia, Lujo y Salud Odontológica de Vanguardia.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
